@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Jam Lead Integration",
+    "_postman_id": "e3a8f5f6-6b80-4d3e-8a64-111111111111",
+    "description": "Collection for testing lead submission endpoint",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lead - success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/leads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "leads"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"דני\", \"lname\": \"כהן\", \"email\": \"dani@example.com\", \"phone\": \"+972501234567\"}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lead - missing name",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/leads",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "leads"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"lname\": \"כהן\", \"email\": \"no-name@example.com\", \"phone\": \"+972501234567\"}"
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "lm_form",
+      "value": "104022"
+    },
+    {
+      "key": "lm_key",
+      "value": "9305f4ecf1"
+    }
+  ]
+}
